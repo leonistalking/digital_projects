@@ -144,3 +144,10 @@ pnpm lint
 - `paused` - 已暂停
 - `archived` - 已归档
 - `completed` - 已结项
+
+## Cursor Cloud specific instructions
+
+- Package manager is `pnpm` (enforced by the `preinstall` `only-allow pnpm` hook). Dependencies install fine; `.npmrc` points at `registry.npmmirror.com` but the public npm registry resolves too if the mirror is slow.
+- The application source (`src/`) is currently NOT present in this repo — only config files were committed. `next dev`/`build` therefore fail with "Couldn't find any `pages` or `app` directory" until `src/app` (the product pages described above) is added/committed.
+- `pnpm dev`, `pnpm build`, and `pnpm start` do NOT work on Linux: they shell out to Windows `scripts\*.cmd` files, and `.coze` references `scripts/*.sh` that are injected only by the external `coze` CLI (not installed here). To run the dev server directly once `src/` exists, use `./node_modules/.bin/next dev -p 5000` (the app is expected on port 5000 per `README.md`). For prod: `next build` then `next start -p 5000`.
+- `pnpm lint` (`eslint`) and `pnpm ts-check` (`tsc -p tsconfig.json`) work directly and do not depend on the missing scripts.
